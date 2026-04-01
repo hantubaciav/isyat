@@ -1,0 +1,18 @@
+api:
+  base_url: "https://www.isyatirim.com.tr/_layouts/15/Isyatirim.Website/Common/Data.aspx/"
+  bootstrap_url: "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/Tarihsel-Fiyat-Bilgileri.aspx"
+  max_retries: 5
+  backoff_factor: 2.0
+  timeout: 30.0
+  chunk_days: 730  # ~2 years
+  rate_limit_delay: 0.5
+
+storage:
+  output_dir: "data/raw"
+  format: "parquet"  # parquet, csv
+  partition_by_ticker: true
+
+system:
+  max_workers: 4
+  log_level: "INFO"
+  resume_enabled: true

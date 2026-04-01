@@ -1,0 +1,54 @@
+data_collector/
+├── README.md
+├── pyproject.toml
+├── config/
+│   └── settings.yaml
+├── src/
+│   ├── __init__.py
+│   ├── client/
+│   │   ├── __init__.py
+│   │   ├── session.py
+│   │   ├── api.py
+│   │   └── models.py
+│   ├── core/
+│   │   ├── __init__.py
+│   │   ├── downloader.py
+│   │   ├── validator.py
+│   │   └── storage.py
+│   └── main.py
+├── data/
+│   └── raw/          # Auto-created
+├── logs/
+│   └── app.log       # Auto-created
+└── tests/
+    └── test_client.py
+
+
+# Clone & install
+git clone <repo>
+cd data_collector
+pip install -r requirements.txt
+
+# Or with Poetry
+poetry install --no-dev
+
+# Run full BIST download
+python -m src.main --tickers-file bist100.txt --start 2000-01-01 --output data/raw --workers 4
+
+# Resume interrupted download
+python -m src.main --output data/raw --resume
+
+
+
+# Full BIST100 download (20+ years)
+python -m src.main --tickers-file bist100.txt --start 2000-01-01 --workers 4
+
+# Single ticker test
+echo "THYAO" > test.txt
+python -m src.main --tickers-file test.txt --output test_data
+
+# Resume after interruption
+python -m src.main --output data/raw --resume --workers 4
+
+
+pip install -r /home/batuhan/Desktop/isyat/re.txt
